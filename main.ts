@@ -9,5 +9,8 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 if (line.length === 0 || line.length > 200) {
   throw new Error(`pitch must be 1-200 characters, got ${line.length}`);
 }
+if (line.includes("\n") || line.trim() !== line) {
+  throw new Error("pitch must be a single line with no leading/trailing whitespace");
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
